@@ -29,6 +29,7 @@
   networking = {
     hostName = "waffle";
     networkmanager.enable = true;
+    firewall.allowedTCPPorts = [ 8001 ];
   };
 
   time = {

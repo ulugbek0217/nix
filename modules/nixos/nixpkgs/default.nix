@@ -47,7 +47,7 @@
           "https://cache.xinux.uz?priority=1" # Uzbek Xinux mirror
           "https://mirrors.ustc.edu.cn/nix-channels/store?priority=2" # USTC backup mirror
           "https://mirror.sjtu.edu.cn/nix-channels/store?priority=3" # Shanghai Jiao Tong University - best for Asia
-          "https://nix-community.cachix.org?priority=4" # Community packages
+          "https://nix-community.cachix.org?priority=3" # Community packages
           "https://cache.nixos.org?priority=5" # Official global cache
         ];
         http-connections = 128;
