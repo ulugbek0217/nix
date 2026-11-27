@@ -1,4 +1,4 @@
-{ pkgs, ... }: {
+{pkgs, ...}: {
   environment.systemPackages = with pkgs; [
     # C++
     gcc
@@ -26,12 +26,13 @@
 
     # PYTON
     (python3.withPackages (
-      ps: with ps; [
-        pip
-        virtualenv
-        black
-        ruff
-      ]
+      ps:
+        with ps; [
+          pip
+          virtualenv
+          black
+          ruff
+        ]
     ))
 
     # RUST

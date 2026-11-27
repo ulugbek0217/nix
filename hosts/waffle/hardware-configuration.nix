@@ -7,8 +7,7 @@
   pkgs,
   modulesPath,
   ...
-}:
-{
+}: {
   imports = [
     (modulesPath + "/installer/scan/not-detected.nix")
   ];
@@ -24,7 +23,7 @@
         "usbhid"
         "ahci"
       ];
-      kernelModules = [ "xe" ];
+      kernelModules = ["xe"];
       systemd.enable = true;
     };
     kernelModules = [
@@ -57,7 +56,7 @@
       options hid_apple fnmode=2
     '';
 
-    extraModulePackages = [ ];
+    extraModulePackages = [];
   };
 
   fileSystems."/" = {
@@ -68,13 +67,13 @@
   fileSystems."/home" = {
     device = "/dev/disk/by-uuid/76382d2d-79fa-4470-b0ab-af180a5f4010";
     fsType = "btrfs";
-    options = [ "subvol=home" ];
+    options = ["subvol=home"];
   };
 
   fileSystems."/nix" = {
     device = "/dev/disk/by-uuid/76382d2d-79fa-4470-b0ab-af180a5f4010";
     fsType = "btrfs";
-    options = [ "subvol=nix" ];
+    options = ["subvol=nix"];
   };
 
   fileSystems."/boot" = {
@@ -87,7 +86,7 @@
   };
 
   swapDevices = [
-    { device = "/dev/disk/by-uuid/830c9dcf-5b32-40c5-a07a-30da9a8700d6"; }
+    {device = "/dev/disk/by-uuid/830c9dcf-5b32-40c5-a07a-30da9a8700d6";}
   ];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";

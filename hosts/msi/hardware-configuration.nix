@@ -5,8 +5,7 @@
   pkgs,
   modulesPath,
   ...
-}:
-{
+}: {
   imports = [
     (modulesPath + "/installer/scan/not-detected.nix")
   ];
@@ -24,7 +23,7 @@
       "usb_storage"
       "sd_mod"
     ];
-    initrd.kernelModules = [ "nvme" ];
+    initrd.kernelModules = ["nvme"];
     kernelModules = [
       "kvm-intel"
       "nvidia"
@@ -32,19 +31,19 @@
       "nvidia_uvm"
       "nvidia_drm"
     ];
-    extraModulePackages = [ ];
+    extraModulePackages = [];
   };
 
   fileSystems."/" = {
     device = "/dev/disk/by-uuid/7465a4f9-f76d-4947-adf7-f3b9ca0abc92";
     fsType = "btrfs";
-    options = [ "subvol=@" ];
+    options = ["subvol=@"];
   };
 
   fileSystems."/home" = {
     device = "/dev/disk/by-uuid/7465a4f9-f76d-4947-adf7-f3b9ca0abc92";
     fsType = "btrfs";
-    options = [ "subvol=@home" ];
+    options = ["subvol=@home"];
   };
 
   fileSystems."/boot" = {
@@ -57,7 +56,7 @@
   };
 
   swapDevices = [
-    { device = "/dev/disk/by-uuid/ed9eb138-9734-4f4c-8c4d-88333c38a730"; }
+    {device = "/dev/disk/by-uuid/ed9eb138-9734-4f4c-8c4d-88333c38a730";}
   ];
 
   fileSystems."/mnt/hdd" = {

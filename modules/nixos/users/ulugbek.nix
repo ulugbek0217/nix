@@ -2,13 +2,12 @@
   inputs,
   outputs,
   ...
-}:
-{
+}: {
   users.users = {
     ulugbek = {
       initialPassword = "111";
       isNormalUser = true;
-      openssh.authorizedKeys.keys = [ ];
+      openssh.authorizedKeys.keys = [];
       extraGroups = [
         "wheel"
         "docker"
@@ -24,7 +23,7 @@
     useGlobalPkgs = true;
     useUserPackages = true;
     backupFileExtension = "backup";
-    extraSpecialArgs = { inherit inputs outputs; };
+    extraSpecialArgs = {inherit inputs outputs;};
     users.ulugbek = import ../../../home-manager/home.nix;
   };
 }

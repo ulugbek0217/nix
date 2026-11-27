@@ -1,4 +1,4 @@
-{ pkgs, ... }: {
+{pkgs, ...}: {
   programs.helix = {
     enable = true;
     defaultEditor = true;
@@ -18,7 +18,7 @@
           formatter = {
             command = "goimports";
           };
-          language-servers = [ "gopls" ];
+          language-servers = ["gopls"];
         }
         {
           name = "python";
@@ -73,7 +73,7 @@
             "file-modification-indicator"
           ];
 
-          center = [ "file-name" ];
+          center = ["file-name"];
 
           right = [
             "diagnostics"
@@ -111,8 +111,7 @@
       };
     };
 
-    extraPackages =
-      with pkgs;
+    extraPackages = with pkgs;
       [
         go
         gopls
@@ -123,12 +122,13 @@
         golangci-lint
 
         (python3.withPackages (
-          ps: with ps; [
-            black
-            # python-lsp-server
-            pylsp-rope
-            python-lsp-ruff
-          ]
+          ps:
+            with ps; [
+              black
+              # python-lsp-server
+              pylsp-rope
+              python-lsp-ruff
+            ]
         ))
         pyright
         ruff

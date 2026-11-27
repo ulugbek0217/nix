@@ -4,8 +4,7 @@
   lib,
   pkgs,
   ...
-}:
-{
+}: {
   imports = [
     outputs.nixosModules.boot
     outputs.nixosModules.users.ulugbek
@@ -29,7 +28,7 @@
   networking = {
     hostName = "waffle";
     networkmanager.enable = true;
-    firewall.allowedTCPPorts = [ 8001 ];
+    firewall.allowedTCPPorts = [8001];
   };
 
   time = {
@@ -40,7 +39,7 @@
   i18n.defaultLocale = "en_US.UTF-8";
 
   services.flatpak.enable = true;
-  services.xserver.videoDrivers = [ "modesetting" ];
+  services.xserver.videoDrivers = ["modesetting"];
   services.thermald.enable = true;
   services.upower.enable = lib.mkForce true;
   services.tailscale.enable = true;
@@ -63,9 +62,9 @@
     # enableKvm = true;
   };
 
-  environment.systemPackages = [ pkgs.unstable.linuxHeaders ];
+  environment.systemPackages = [pkgs.unstable.linuxHeaders];
 
-  users.extraGroups.vboxusers.members = [ "ulugbek" ];
+  users.extraGroups.vboxusers.members = ["ulugbek"];
 
   # Enable the OpenSSH daemon.
   services.openssh = {

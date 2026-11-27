@@ -2,8 +2,7 @@
   pkgs,
   outputs,
   ...
-}:
-{
+}: {
   imports = [
     outputs.homeModules.git
     outputs.homeModules.helix
@@ -19,7 +18,7 @@
     username = "ulugbek";
     homeDirectory = "/home/ulugbek";
 
-    sessionVariables = { };
+    sessionVariables = {};
 
     # List of user's gui apps
     packages = with pkgs; [

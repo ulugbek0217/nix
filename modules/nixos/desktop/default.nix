@@ -2,8 +2,7 @@
   pkgs,
   lib,
   ...
-}:
-{
+}: {
   # Enable GNOME with Wayland
   services = {
     xserver.enable = true;
@@ -34,7 +33,7 @@
   xdg = {
     portal = {
       enable = true;
-      extraPortals = [ pkgs.xdg-desktop-portal-gnome ];
+      extraPortals = [pkgs.xdg-desktop-portal-gnome];
       # config.common.default = "*";
     };
   };
